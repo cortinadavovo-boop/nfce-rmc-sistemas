@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Central RMC - Mercado Miranda</title><link rel="icon" type="image/png" href="/favicon.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}body{margin:0;font:15px "Segoe UI",Arial,sans-serif;background:#fff;color:#0a2a5e;min-height:100vh}
+header{background:linear-gradient(#1f5fb8,#0b3f8f);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px}header img{height:44px;background:#fff;border-radius:4px;padding:2px}header h1{margin:0;font-size:22px}
+main{padding:20px;max-width:900px;margin:auto}.st{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:16px}.dot{width:14px;height:14px;border-radius:50%;background:#1a9b3a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.app{border:1px solid #1d4f9c;border-radius:8px;padding:14px;background:linear-gradient(#ffffff,#e9f2fd);cursor:pointer;text-align:center;font-weight:700}.app:hover{background:#dbe8f9}
+.app small{display:block;font-weight:400;color:#4a6a9c;margin-top:4px}footer{padding:14px 20px;color:#4a6a9c;font-size:13px}</style></head><body>
+<header><img src="/rmc-logo.png" alt="RMC"><h1>Central RMC</h1></header>
+<main><div class="st"><span class="dot"></span> Central em execução. Os módulos só funcionam com esta janela aberta.</div>
+<div class="grid">
+<div class="app" onclick="abre('/')">NFC-e RMC<small>Vendas e cadastros</small></div>
+<div class="app" onclick="abre('/orcamentos.html')">Orçamentos<small>Vender e controle de vendas</small></div>
+<div class="app" onclick="abre('/cupom.html')">Cupom Fiscal<small>Vender e emitir cupom</small></div>
+<div class="app" onclick="abre('/cadprodutos.html')">Cadastro de Produtos<small>Produtos e etiquetas</small></div>
+<div class="app" onclick="abre('/os.html')">Ordens de Serviço<small>Abertura e baixa</small></div>
+<div class="app" onclick="abre('/contas.html')">Contas à Receber<small>Promissórias e baixas</small></div>
+<div class="app" onclick="abre('/leitor.html')">Leitor<small>Leitor de código de barras</small></div>
+</div></main><footer>Não feche esta Central enquanto usar os módulos: sem ela, os módulos são bloqueados.</footer>
+<script>
+let S=null;try{S=JSON.parse(localStorage.rmc_user||'null')}catch{}
+if(!S||!S.token)location.replace('/login.html?next=/central.html');
+function abre(p){window.open(p,'_blank')}
+const ping=()=>fetch('/api/central/ping',{method:'POST'}).catch(()=>{});ping();setInterval(ping,2000);
+</script></body></html>
